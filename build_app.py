@@ -135,6 +135,7 @@ def build(source: Path, staged_app: Path):
 
     staged_app.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ditto", str(source), str(staged_app)], check=True)
+    subprocess.run(["/usr/bin/xattr", "-cr", str(staged_app)], check=False)
     staged_asar = staged_app / "Contents/Resources/app.asar"
     replace_archive(source_asar, staged_asar, replacements)
     if read_archive_assets(staged_asar, replacements.keys()) != replacements:
